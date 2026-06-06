@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGNIKO | Premium Magnesium Bars</title>
+    <meta name="description" content="Shop MAGNIKO magnesium bars - delicious, clean-ingredient bars designed to support muscle recovery, sleep, and stress management. Try Choco Nut, Seed Rush, and Dark Crunch.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Header Section -->
+        <header class="main-header">
+            <div class="header-container">
+                <button class="hamburger-btn" id="hamburger-btn" aria-label="Open Menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                <div class="logo-container">
+                    <a href="#" class="brand-logo" id="brand-logo">MAGNIKO</a>
+                </div>
+                <button class="cart-btn" id="cart-btn" aria-label="Open Cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Banner Carousel -->
+        <section class="banner-carousel" id="home-banner">
+            <div class="carousel-track" id="carousel-track">
+                <!-- Slide 1 -->
+                <div class="carousel-slide active" style="background-color: #fdfdc9;">
+                    <div class="slide-content">
+                        <span class="slide-subtitle">INTRODUCING MAGNIKO</span>
+                        <h2 class="slide-title">CALM MIND.<br>ACTIVE BODY.</h2>
+                        <p class="slide-description">The world's first premium magnesium bar. Made to help you recover, sleep, and feel your best self.</p>
+                        <a href="#shop-section" class="btn btn-shop">SHOP NOW</a>
+                    </div>
+                    <div class="slide-graphic">
+                        <svg class="floating-shapes" viewBox="0 0 200 200" fill="none">
+                            <circle cx="100" cy="100" r="80" fill="#c69fd5" opacity="0.3"/>
+                            <polygon points="100,20 180,150 20,150" fill="#ffffff" opacity="0.7"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-slide" style="background-color: #c69fd5;">
+                    <div class="slide-content">
+                        <span class="slide-subtitle">MUSCLE & SLEEP SUPPORT</span>
+                        <h2 class="slide-title">RECOVER<br>DEEPER.</h2>
+                        <p class="slide-description">350mg of bioavailable magnesium glycinate in every single delicious bite. Relax your muscles and nervous system naturally.</p>
+                        <a href="#shop-section" class="btn btn-shop bg-white">EXPLORE BARS</a>
+                    </div>
+                    <div class="slide-graphic">
+                        <svg class="floating-shapes" viewBox="0 0 200 200" fill="none">
+                            <rect x="30" y="30" width="140" height="140" rx="20" fill="#fdfdc9" opacity="0.4"/>
+                            <circle cx="100" cy="100" r="50" fill="#ffffff" opacity="0.6"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-slide" style="background-color: #ffffff;">
+                    <div class="slide-content">
+                        <span class="slide-subtitle">BUILD YOUR BAG DISCOUNT</span>
+                        <h2 class="slide-title">YOUR BAG.<br>YOUR RULES.</h2>
+                        <p class="slide-description">Customize your monthly magnesium pack with our B.Y.O.B builder and get a massive 15% discount. Perfect for gifting!</p>
+                        <button class="btn btn-shop" onclick="openMenuSection('byob')">BUILD BAG</button>
+                    </div>
+                    <div class="slide-graphic">
+                        <div class="byob-preview-graphic">
+                            <div class="bar-block bar-1"></div>
+                            <div class="bar-block bar-2"></div>
+                            <div class="bar-block bar-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slider Controls -->
+            <button class="carousel-nav prev" id="prev-slide" aria-label="Previous Slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="carousel-nav next" id="next-slide" aria-label="Next Slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <!-- Slider Dots -->
+            <div class="carousel-dots" id="carousel-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+            </div>
+        </section>
+
+        <!-- Shopping / Products Section -->
+        <main class="products-section" id="shop-section">
+            <div class="section-header">
+                <h2 class="section-title">CHOOSE YOUR ENERGY</h2>
+                <p class="section-subtitle">Real food infused with daily recovery minerals</p>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Products loaded dynamically via JavaScript -->
+            </div>
+        </main>
+
+        <!-- Left Hamburger Menu Drawer -->
+        <div class="menu-drawer drawer" id="menu-drawer">
+            <div class="drawer-overlay" id="menu-overlay"></div>
+            <div class="drawer-content">
+                <div class="drawer-header">
+                    <span class="drawer-title-logo">MAGNIKO</span>
+                    <button class="close-btn" id="close-menu-btn" aria-label="Close Menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <nav class="drawer-nav">
+                    <ul>
+                        <li>
+                            <a href="#" class="nav-link" data-section="account">
+                                <span class="nav-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                </span>
+                                Account
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="byob">
+                                <span class="nav-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                </span>
+                                Build Your Own Bag (B.Y.O.B)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="about">
+                                <span class="nav-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                </span>
+                                About Products
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="drawer-footer">
+                    <p>© 2026 MAGNIKO. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Cart Drawer -->
+        <div class="cart-drawer drawer" id="cart-drawer">
+            <div class="drawer-overlay" id="cart-overlay"></div>
+            <div class="drawer-content">
+                <div class="drawer-header">
+                    <span class="drawer-title" id="cart-title-animated">YOUR CART</span>
+                    <button class="close-btn" id="close-cart-btn" aria-label="Close Cart">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                
+                <div class="cart-body">
+                    <!-- Dynamic Cart items -->
+                    <div class="cart-items" id="cart-items">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <div class="cart-footer">
+                    <!-- Auth Checkout Prompt if not logged in -->
+                    <div class="cart-auth-notice" id="cart-auth-notice">
+                        <p>You are checking out as a Guest.</p>
+                        <a href="#" id="cart-login-link">Log In or Register</a> for tracking.
+                    </div>
+                    
+                    <div class="price-breakdown">
+                        <div class="price-row">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="price-row total">
+                            <span>Estimated Total</span>
+                            <span id="cart-total">$0.00</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-order" id="order-btn">
+                        PLACE ORDER VIA INSTAGRAM
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-arrow"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pop-up Modals System (Account, BYOB, About, Product Detail) -->
+        <div class="modal-system" id="modal-system">
+            <div class="modal-backdrop" id="modal-backdrop"></div>
+            
+            <!-- Modal Wrapper -->
+            <div class="modal-wrapper" id="modal-wrapper">
+                <button class="modal-close" id="modal-close-btn" aria-label="Close Modal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                
+                <!-- Account Section -->
+                <div class="modal-view hidden" id="view-account">
+                    <h2 class="modal-section-title" id="account-title-animated">MY ACCOUNT</h2>
+                    
+                    <!-- Guest/Logged Out Form -->
+                    <div class="auth-forms" id="auth-forms">
+                        <div class="auth-tabs">
+                            <button class="auth-tab active" id="tab-login">Login</button>
+                            <button class="auth-tab" id="tab-register">Register</button>
+                        </div>
+                        
+                        <!-- Login Form -->
+                        <form id="login-form" class="auth-form active">
+                            <div class="input-group">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email" required placeholder="name@domain.com">
+                            </div>
+                            <div class="input-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required placeholder="••••••••">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Sign In</button>
+                        </form>
+                        
+                        <!-- Register Form -->
+                        <form id="register-form" class="auth-form">
+                            <div class="input-group">
+                                <label for="reg-name">Full Name</label>
+                                <input type="text" id="reg-name" required placeholder="Jane Doe">
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-email">Email Address</label>
+                                <input type="email" id="reg-email" required placeholder="name@domain.com">
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-password">Password</label>
+                                <input type="password" id="reg-password" required placeholder="At least 6 characters">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Account</button>
+                        </form>
+                    </div>
+
+                    <!-- Logged In Panel -->
+                    <div class="profile-panel hidden" id="profile-panel">
+                        <div class="profile-card">
+                            <div class="profile-avatar" id="profile-avatar">U</div>
+                            <div class="profile-details">
+                                <h3 id="profile-name">Jane Doe</h3>
+                                <p id="profile-email">jane.doe@example.com</p>
+                                <span class="profile-status">MAGNIKO Enthusiast</span>
+                            </div>
+                        </div>
+                        <div class="order-history">
+                            <h4>Recent Mock Orders</h4>
+                            <div class="order-list">
+                                <div class="order-item">
+                                    <div class="order-meta">
+                                        <span class="order-id">#MGK-8493</span>
+                                        <span class="order-date">June 5, 2026</span>
+                                    </div>
+                                    <div class="order-desc">1x Build Your Own Bag (14 bars)</div>
+                                    <div class="order-price">$41.30 <span class="order-status completed">Completed</span></div>
+                                </div>
+                                <div class="order-item">
+                                    <div class="order-meta">
+                                        <span class="order-id">#MGK-7123</span>
+                                        <span class="order-date">May 12, 2026</span>
+                                    </div>
+                                    <div class="order-desc">2x Choco Nut (Large), 1x Seed Rush (Bite)</div>
+                                    <div class="order-price">$14.77 <span class="order-status completed">Completed</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" id="logout-btn">Log Out</button>
+                    </div>
+                </div>
+
+                <!-- B.Y.O.B (Build Your Own Bag) Section -->
+                <div class="modal-view hidden" id="view-byob">
+                    <div class="byob-header">
+                        <h2 class="byob-pop-title" id="byob-title-animated">B.Y.O.B</h2>
+                        <p class="byob-tagline">BUILD YOUR OWN BAG</p>
+                        <p class="byob-explanation">Select your favorite flavors. Add exactly up to <strong>14 bars</strong> to complete your bag. Get an automatic <strong>15% discount</strong>!</p>
+                    </div>
+
+                    <div class="byob-container">
+                        <!-- Progress Area -->
+                        <div class="byob-progress-container">
+                            <div class="byob-progress-bar">
+                                <div class="byob-progress-fill" id="byob-progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="byob-progress-text">
+                                <span id="byob-count-text">0 / 14 bars added</span>
+                                <span class="byob-limit-warning" id="byob-limit-warning">Maximum limit of 14 bars reached!</span>
+                            </div>
+                        </div>
+
+                        <!-- Selector Cards -->
+                        <div class="byob-selector-grid">
+                            <!-- Choco Nut Customizer -->
+                            <div class="byob-card" data-product="Choco Nut">
+                                <div class="byob-card-top" style="background-color: #c69fd5;">
+                                    <div class="byob-card-accent">Choco Nut</div>
+                                </div>
+                                <div class="byob-card-body">
+                                    <p class="byob-price-info">Bite (24g): $2.99 • Large (60g): $5.99</p>
+                                    <div class="byob-sizes-control">
+                                        <div class="byob-size-row">
+                                            <span>Bite Size (24g)</span>
+                                            <div class="byob-counter">
+                                                <button class="byob-counter-btn minus" data-id="choco_nut-bite">-</button>
+                                                <span class="byob-counter-val" id="val-choco_nut-bite">0</span>
+                                                <button class="byob-counter-btn plus" data-id="choco_nut-bite">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="byob-size-row">
+                                            <span>Large Size (60g)</span>
+                                            <div class="byob-counter">
+                                                <button class="byob-counter-btn minus" data-id="choco_nut-large">-</button>
+                                                <span class="byob-counter-val" id="val-choco_nut-large">0</span>
+                                                <button class="byob-counter-btn plus" data-id="choco_nut-large">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Seed Rush Customizer -->
+                            <div class="byob-card" data-product="Seed Rush">
+                                <div class="byob-card-top" style="background-color: #fdfdc9;">
+                                    <div class="byob-card-accent">Seed Rush</div>
+                                </div>
+                                <div class="byob-card-body">
+                                    <p class="byob-price-info">Bite (24g): $2.79 • Large (60g): $5.49</p>
+                                    <div class="byob-sizes-control">
+                                        <div class="byob-size-row">
+                                            <span>Bite Size (24g)</span>
+                                            <div class="byob-counter">
+                                                <button class="byob-counter-btn minus" data-id="seed_rush-bite">-</button>
+                                                <span class="byob-counter-val" id="val-seed_rush-bite">0</span>
+                                                <button class="byob-counter-btn plus" data-id="seed_rush-bite">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="byob-size-row">
+                                            <span>Large Size (60g)</span>
+                                            <div class="byob-counter">
+                                                <button class="byob-counter-btn minus" data-id="seed_rush-large">-</button>
+                                                <span class="byob-counter-val" id="val-seed_rush-large">0</span>
+                                                <button class="byob-counter-btn plus" data-id="seed_rush-large">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dark Crunch Customizer -->
+                            <div class="byob-card" data-product="Dark Crunch">
+                                <div class="byob-card-top" style="background-color: #ffffff; border: 1px solid #c69fd5;">
+                                    <div class="byob-card-accent">Dark Crunch</div>
+                                </div>
+                                <div class="byob-card-body">
+                                    <p class="byob-price-info">Bite (24g): $3.29 • Large (60g): $6.29</p>
+                                    <div class="byob-sizes-control">
+                                        <div class="byob-size-row">
+                                            <span>Bite Size (24g)</span>
+                                            <div class="byob-counter">
+                                                <button class="byob-counter-btn minus" data-id="dark_crunch-bite">-</button>
+                                                <span class="byob-counter-val" id="val-dark_crunch-bite">0</span>
+                                                <button class="byob-counter-btn plus" data-id="dark_crunch-bite">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="byob-size-row">
+                                            <span>Large Size (60g)</span>
+                                            <div class="byob-counter">
+                                                <button class="byob-counter-btn minus" data-id="dark_crunch-large">-</button>
+                                                <span class="byob-counter-val" id="val-dark_crunch-large">0</span>
+                                                <button class="byob-counter-btn plus" data-id="dark_crunch-large">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gift Option & Summary -->
+                        <div class="byob-details-card">
+                            <div class="gift-option">
+                                <label class="gift-checkbox-container">
+                                    <input type="checkbox" id="byob-is-gift">
+                                    <span class="gift-checkmark"></span>
+                                    Gift this bag to someone else
+                                </label>
+                                <div class="gift-message-container hidden" id="gift-message-container">
+                                    <label for="byob-gift-msg">Custom Gift Message</label>
+                                    <textarea id="byob-gift-msg" rows="3" placeholder="Write your personalized message here..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="byob-pricing-summary">
+                                <div class="byob-summary-row">
+                                    <span>Base Total:</span>
+                                    <span id="byob-base-price">$0.00</span>
+                                </div>
+                                <div class="byob-summary-row discount">
+                                    <span>B.Y.O.B. Discount (15%):</span>
+                                    <span id="byob-discount-amount">-$0.00</span>
+                                </div>
+                                <hr class="summary-divider">
+                                <div class="byob-summary-row final">
+                                    <span>Bag Price:</span>
+                                    <span id="byob-final-price">$0.00</span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-add-byob" id="byob-add-to-cart-btn" disabled>
+                                ADD BAG TO CART (0 BARS)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Products Section -->
+                <div class="modal-view hidden" id="view-about">
+                    <h2 class="modal-section-title" id="about-title-animated">ABOUT MAGNIKO</h2>
+                    
+                    <div class="about-content">
+                        <!-- Magnesium Section -->
+                        <div class="about-hero">
+                            <div class="about-hero-text">
+                                <h3>Why Magnesium Bars?</h3>
+                                <p>Over 50% of active adults are magnesium deficient. Magnesium is key to muscle relaxation, energy production, bone health, and nervous system balance. Instead of swallowing chalky pills, MAGNIKO infuses 350mg of high-grade bioavailable Magnesium Glycinate into a delicious, nutrient-dense nutrition bar.</p>
+                            </div>
+                            <div class="about-benefits-grid">
+                                <div class="benefit-card">
+                                    <div class="benefit-icon">💤</div>
+                                    <h5>Sleep & Rest</h5>
+                                    <p>Regulates neurotransmitters and helps quiet the nervous system for deeper sleep cycles.</p>
+                                </div>
+                                <div class="benefit-card">
+                                    <div class="benefit-icon">🏃</div>
+                                    <h5>Muscle Recovery</h5>
+                                    <p>Relaxes contracted muscle fibers, preventing spasms, cramps, and post-workout soreness.</p>
+                                </div>
+                                <div class="benefit-card">
+                                    <div class="benefit-icon">🧠</div>
+                                    <h5>Stress Relief</h5>
+                                    <p>Reduces cortisol levels, helping you find calm in high-pressure days.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nutritional Grid for the 3 Flavors -->
+                        <div class="about-products-details">
+                            <h3>Our Clean Formulations</h3>
+                            
+                            <div class="flavor-accordion">
+                                <!-- Choco Nut Details -->
+                                <div class="accordion-item">
+                                    <button class="accordion-header">
+                                        <span>Choco Nut Details</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <div class="about-flex">
+                                            <div class="nutri-table">
+                                                <div class="nutri-row"><span class="label">Calories</span><span>190 kcal (Bite: 76)</span></div>
+                                                <div class="nutri-row"><span class="label">Total Fat</span><span>11g</span></div>
+                                                <div class="nutri-row"><span class="label">Magnesium</span><span>350mg</span></div>
+                                                <div class="nutri-row"><span class="label">Protein</span><span>8g</span></div>
+                                                <div class="nutri-row"><span class="label">Sugar (Natural)</span><span>4g</span></div>
+                                            </div>
+                                            <div class="ingredients">
+                                                <h5>Ingredients</h5>
+                                                <p>Organic Almond Butter, Dark Cocoa, Chopped Hazelnuts, Magnesium Glycinate, Date Paste, Chicory Root Fiber, Pea Protein Isolates, Organic Sea Salt, Vanilla Bean Extract.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Seed Rush Details -->
+                                <div class="accordion-item">
+                                    <button class="accordion-header">
+                                        <span>Seed Rush Details</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <div class="about-flex">
+                                            <div class="nutri-table">
+                                                <div class="nutri-row"><span class="label">Calories</span><span>175 kcal (Bite: 70)</span></div>
+                                                <div class="nutri-row"><span class="label">Total Fat</span><span>9g</span></div>
+                                                <div class="nutri-row"><span class="label">Magnesium</span><span>350mg</span></div>
+                                                <div class="nutri-row"><span class="label">Protein</span><span>9g</span></div>
+                                                <div class="nutri-row"><span class="label">Sugar (Natural)</span><span>3g</span></div>
+                                            </div>
+                                            <div class="ingredients">
+                                                <h5>Ingredients</h5>
+                                                <p>Sunflower Seed Butter, Pumpkin Seeds, Flax Seeds, Chia Seeds, Sesame Kernels, Magnesium Glycinate, Chicory Root Fiber, Brown Rice Protein, Organic Honey, Rosemary Extract.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Dark Crunch Details -->
+                                <div class="accordion-item">
+                                    <button class="accordion-header">
+                                        <span>Dark Crunch Details</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <div class="about-flex">
+                                            <div class="nutri-table">
+                                                <div class="nutri-row"><span class="label">Calories</span><span>205 kcal (Bite: 82)</span></div>
+                                                <div class="nutri-row"><span class="label">Total Fat</span><span>13g</span></div>
+                                                <div class="nutri-row"><span class="label">Magnesium</span><span>350mg</span></div>
+                                                <div class="nutri-row"><span class="label">Protein</span><span>7g</span></div>
+                                                <div class="nutri-row"><span class="label">Sugar (Natural)</span><span>5g</span></div>
+                                            </div>
+                                            <div class="ingredients">
+                                                <h5>Ingredients</h5>
+                                                <p>70% Cacao Paste, Crispy Quinoa Puffs, Organic Almonds, Sea Salt Flakes, Coconut Nectar, Magnesium Glycinate, Pea Protein, Sunflower Lecithin, Ground Cinnamon.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Detail Page (Expands on Grid Click) -->
+                <div class="modal-view hidden" id="view-product-detail">
+                    <div class="product-detail-layout" id="product-detail-dynamic">
+                        <!-- Loaded Dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
